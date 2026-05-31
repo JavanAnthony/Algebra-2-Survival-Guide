@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Algebra 2 Survival Guide</title>
+    <script src="https://www.desmos.com/api/v1.8/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+        }
+
+        :root {
+            --pokemon-red: #e33535;
+            --pokemon-blue: #3b4cca;
+            --pokemon-yellow: #ffde00;
+            --pokemon-white: #ffffff;
+            --pokemon-black: #1a1a1a;
+            --pokemon-darkred: #c42a2a;
+            --pokemon-lightred: #ff6b6b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            background-attachment: fixed;
+            color: var(--pokemon-black);
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255,255,240,0.9);
+            border-radius: 30px;
+            box-shadow: 0 0 0 8px var(--pokemon-red), 0 0 0 12px var(--pokemon-yellow);
+        }
+
+        .cover {
+            background: linear-gradient(135deg, var(--pokemon-red), var(--pokemon-darkred));
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            border: 6px solid var(--pokemon-yellow);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .cover::before {
+            content: "★";
+            font-size: 80px;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            opacity: 0.3;
+            transform: rotate(-20deg);
+        }
+        .cover::after {
+            content: "★";
+            font-size: 80px;
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            opacity: 0.3;
+            transform: rotate(15deg);
+        }
+        .cover h1 {
+            color: var(--pokemon-yellow);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 4px 4px 0 var(--pokemon-black);
+            letter-spacing: 2px;
+        }
+        .cover h2 {
+            color: white;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        .student-info {
+            font-size: 0.9rem;
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--pokemon-yellow);
+            text-shadow: 1px 1px 0 black;
+        }
+
+        .toc-box {
+            background: var(--pokemon-white);
+            border: 4px solid var(--pokemon-yellow);
+            border-radius: 30px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 0 var(--pokemon-red);
+        }
+        .toc-title {
+            font-size: 1.4rem;
+            color: var(--pokemon-red);
+            font-weight: bold;
+            text-align: center;
+            background: var(--pokemon-yellow);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+            margin-bottom: 15px;
+        }
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .toc-list li {
+            margin: 0;
+        }
+        .toc-list a {
+            color: var(--pokemon-blue);
+            text-decoration: none;
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: inline-block;
+            border: 1px solid var(--pokemon-yellow);
+        }
+        .toc-list a:hover {
+            background: var(--pokemon-red);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        section {
+            margin: 40px 0;
+            padding: 25px;
+            background: var(--pokemon-white);
+            border-radius: 30px;
+            box-shadow: 0 8px 0 var(--pokemon-yellow);
+            border-top: 8px solid var(--pokemon-red);
+            position: relative;
+        }
+
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        h2.section-title {
+            color: var(--pokemon-red);
+            border-bottom: 3px solid var(--pokemon-yellow);
+            padding-bottom: 10px;
+            font-size: 1.6rem;
+            flex: 1;
+        }
+
+        h3 {
+            color: var(--pokemon-blue);
+            margin: 18px 0 12px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .vocab-box, .example-box, .practice-box, .graph-guide, .shift-guide {
+            padding: 18px;
+            border-radius: 20px;
+            margin: 15px 0;
+            background: #fef9e6;
+        }
+        .vocab-box {
+            border-left: 10px solid var(--pokemon-blue);
+        }
+        .example-box {
+            border-left: 10px solid var(--pokemon-darkred);
+        }
+        .practice-box {
+            border-left: 10px solid var(--pokemon-yellow);
+        }
+        .graph-guide {
+            background: #eef4ff;
+            border-left: 10px solid var(--pokemon-blue);
+        }
+        .shift-guide {
+            background: #fff0dd;
+            border-left: 10px solid var(--pokemon-red);
+        }
+
+        .step-list {
+            margin-left: 25px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        .step-list li {
+            margin: 8px 0;
+            list-style-type: decimal;
+            list-style-position: outside;
+        }
+
+        .tip-box {
+            background: #fff8e7;
+            border: 4px solid var(--pokemon-yellow);
+            border-radius: 30px;
+            padding: 20px;
+            margin: 25px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .tip-box .pokemon-icon {
+            width: 100px;
+            text-align: center;
+        }
+        .tip-box .pokemon-icon img {
+            width: 90px;
+            height: auto;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        .tip-box .note-bubble {
+            flex: 1;
+            background: #fff0c0;
+            border-radius: 25px;
+            padding: 15px;
+        }
+        .tip-box .note-bubble h4 {
+            color: var(--pokemon-red);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pause-box {
+            background: #d9f0ff;
+            border: 4px solid var(--pokemon-blue);
+            border-radius: 30px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .pause-box img {
+            width: 70px;
+            height: auto;
+        }
+
+        .desmos-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            margin: 15px 0;
+            border: 3px solid var(--pokemon-yellow);
+        }
+
+        .toggle-btn {
+            background-color: var(--pokemon-red);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .toggle-btn:hover {
+            background-color: var(--pokemon-darkred);
+            transform: scale(1.02);
+        }
+        .solution {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: #eef;
+            border-radius: 16px;
+        }
+
+        .frac {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            margin: 0 4px;
+        }
+        .frac-top {
+            display: block;
+            border-bottom: 1px solid #333;
+            padding: 0 4px;
+        }
+        .frac-bot {
+            display: block;
+            padding: 0 4px;
+        }
+
+        .math-visual {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .trig-prop {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        .trig-prop th, .trig-prop td {
+            border: 2px solid var(--pokemon-blue);
+            padding: 10px;
+            text-align: center;
+        }
+        .trig-prop th {
+            background: var(--pokemon-yellow);
+            color: var(--pokemon-black);
+        }
+
+        .detailed-example {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 10px 0;
+            line-height: 2;
+        }
+        .example-title {
+            font-weight: bold;
+            color: var(--pokemon-red);
+            margin-bottom: 8px;
+        }
+
+        .inline-pokemon {
+            width: 70px;
+            height: auto;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+        .section-pokemon {
+            width: 80px;
+            height: auto;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 768px) {
+            .cover h1 {font-size: 1.3rem;}
+            .tip-box .pokemon-icon {width: 70px;}
+            .tip-box .pokemon-icon img {width: 60px;}
+            .inline-pokemon {width: 50px;}
+            .section-pokemon {width: 60px;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="cover">
+        <h1>POKEMON ALGEBRA 2</h1>
+        <h2>Survival Guide: Polynomials, Rational Functions & Trigonometry</h2>
+        <div class="student-info">
+            <p>Trainer: Javan Anthony</p>
+            <p>Gym Leader: Mr. Choe</p>
+        </div>
+    </div>
+
+    <div class="toc-box">
+        <div class="toc-title">Pokédex of Contents</div>
+        <ul class="toc-list">
+            <li><a href="#unit1">Unit 1: Polynomials</a></li>
+            <li><a href="#unit2">Unit 2: Rational Functions</a></li>
+            <li><a href="#unit3">Unit 3: Trigonometric Graphs</a></li>
+            <li><a href="#tips">Study Tips & Common Errors</a></li>
+        </ul>
+    </div>
+
+    <!-- Unit 1 Polynomials -->
+    <section id="unit1">
+        <div class="section-header-row">
+            <h2 class="section-title">Chapter 1: Polynomials <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur" class="section-pokemon"></h2>
+        </div>
+
+        <h3>Key Vocabulary</h3>
+        <div class="vocab-box">
+            <p><strong>Degree:</strong> The highest exponent in a polynomial</p>
+            <p><strong>Leading Coefficient:</strong> Number in front of highest degree term</p>
+            <p><strong>End Behavior:</strong> Direction graph travels at far left and right sides</p>
+            <p><strong>Zeros/Roots:</strong> x-values where polynomial equals zero</p>
+            <p><strong>Multiplicity:</strong> Number of times a root repeats</p>
+        </div>
+
+        <h3>How to Add & Subtract Polynomials</h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Remove parentheses, watch negative subtraction signs</li>
+                <li>Group terms with matching exponents together</li>
+                <li>Add or subtract numerical coefficients</li>
+                <li>Rewrite polynomial from highest degree to lowest</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: (2x² + 3x − 1) + (x² − 5x + 4)</div>
+            <div class="example-step">Step 1: 2x² + 3x − 1 + x² − 5x + 4</div>
+            <div class="example-step">Step 2: (2x² + x²) + (3x − 5x) + (−1 + 4)</div>
+            <div class="example-step">Step 3: 3x² − 2x + 3</div>
+        </div>
+
+        <h3>How to Do Synthetic Division <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png" alt="Ivysaur" class="inline-pokemon"></h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Solve divisor equal zero to get root value</li>
+                <li>List polynomial coefficients in descending order</li>
+                <li>Bring down first coefficient, multiply by root, add next value</li>
+                <li>Repeat process until all coefficients finish</li>
+                <li>New numbers form quotient polynomial one degree smaller</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: Divide x³ − 4x² + 5x − 2 by (x − 2)</div>
+            <div class="example-step">Step 1: Find root → x − 2 = 0 → root = 2</div>
+            <div class="example-step">Step 2: List coefficients → [1, −4, 5, −2]</div>
+            <div class="example-step">Step 3: Bring down 1 → 2 × 1 = 2 → −4 + 2 = −2</div>
+            <div class="example-step">Step 4: 2 × −2 = −4 → 5 + (−4) = 1</div>
+            <div class="example-step">Step 5: 2 × 1 = 2 → −2 + 2 = 0 (no remainder)</div>
+            <div class="example-step">Final Result: x² − 2x + 1</div>
+        </div>
+
+        <h3>How to Factor Polynomials</h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Pull out greatest common factor first</li>
+                <li>Check difference of squares and perfect square patterns</li>
+                <li>Split trinomials into two binomial factors</li>
+                <li>Use grouping method for four-term expressions</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: Factor x² + 5x + 6</div>
+            <div class="example-step">Step 1: Check for GCF → No common factor for all terms</div>
+            <div class="example-step">Step 2: Find two numbers that multiply to 6 and add to 5</div>
+            <div class="example-step">Step 3: Numbers = 2 and 3 (2 × 3 = 6, 2 + 3 = 5)</div>
+            <div class="example-step">Step 4: Write as two binomials → (x + 2)(x + 3)</div>
+        </div>
+
+        <h3>How to Graph Polynomial Functions</h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Find degree and leading coefficient to determine end behavior</li>
+                <li>Solve equation equal zero to find all x-intercept zeros</li>
+                <li>Check multiplicity to know crossing or touching axis</li>
+                <li>Calculate maximum turning points = degree minus one</li>
+                <li>Plot intercepts, sketch curve following end behavior and turns</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: Graph f(x) = (x − 1)(x + 2)²</div>
+            <div class="example-step">Step 1: Expand to find degree → f(x) = x³ + 3x² − 4 → Degree = 3, Leading Coefficient = 1</div>
+            <div class="example-step">Step 2: End Behavior → Odd degree + positive LC → Falls left, rises right</div>
+            <div class="example-step">Step 3: Find zeros → x = 1 (multiplicity 1, crosses axis), x = −2 (multiplicity 2, touches axis)</div>
+            <div class="example-step">Step 4: Max turning points = 3 − 1 = 2</div>
+            <div class="example-step">Step 5: Plot intercepts at (1, 0) and (−2, 0), draw curve matching end behavior</div>
+        </div>
+
+        <h3>Practice Problems</h3>
+        <div class="practice-box">
+            <p><strong>Problem 1:</strong> Solve x² − 9 = 0</p>
+            <button class="toggle-btn" onclick="toggleSolution('sol1')">Show/Hide Solution</button>
+            <div id="sol1" class="solution">
+                <p>Step 1: Recognize difference of squares → a² − b² = (a − b)(a + b)</p>
+                <p>Step 2: Factor → (x − 3)(x + 3) = 0</p>
+                <p>Step 3: Set each factor to zero → x = 3, x = −3</p>
+            </div>
+            <p style="margin-top:20px"><strong>Problem 2:</strong> Add (3x² + 2x − 5) + (5x² − 4x + 1)</p>
+            <button class="toggle-btn" onclick="toggleSolution('sol2')">Show/Hide Solution</button>
+            <div id="sol2" class="solution">
+                <p>Step 1: Remove parentheses → 3x² + 2x − 5 + 5x² − 4x + 1</p>
+                <p>Step 2: Group like terms → (3x² + 5x²) + (2x − 4x) + (−5 + 1)</p>
+                <p>Step 3: Combine coefficients → 8x² − 2x − 4</p>
+            </div>
+        </div>
+        <h3>Polynomial Interactive Graph</h3>
+        <div id="poly-graph" class="desmos-container"></div>
+
+        <!-- Only Venusaur's tip box remains (Diglett removed) -->
+        <div class="tip-box">
+            <div class="pokemon-icon"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png" alt="Venusaur"></div>
+            <div class="note-bubble">
+                <h4>Venusaur's Tips</h4>
+                <ul class="step-list">
+                    <li><strong>Common Mistake:</strong> Don't forget to flip signs when distributing a negative number!</li>
+                    <li><strong>Easy Trick:</strong> Always check multiplicity to know if the graph crosses or touches the x-axis.</li>
+                    <li><strong>Pro Tip:</strong> End behavior only depends on the degree (even/odd) and leading coefficient sign.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit 2 Rational Functions -->
+    <section id="unit2">
+        <div class="section-header-row">
+            <h2 class="section-title">Chapter 2: Rational Functions <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander" class="section-pokemon"></h2>
+        </div>
+        <h3>Key Vocabulary</h3>
+        <div class="vocab-box">
+            <p><strong>Asymptote:</strong> Line graph approaches but never touches</p>
+            <p><strong>Hole:</strong> Undefined point from canceled common factor</p>
+            <p><strong>Domain:</strong> All valid x-values excluding breaks</p>
+            <p><strong>Discontinuity:</strong> Gap or split on function graph</p>
+        </div>
+
+        <h3>How to Simplify Rational Expressions</h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Factor numerator fully and factor denominator fully</li>
+                <li>Cancel identical factors top and bottom</li>
+                <li>Mark x-value of canceled factor as coordinate hole</li>
+                <li>Write final fraction</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: Simplify <span class="frac"><span class="frac-top">x² − 4</span><span class="frac-bot">x² + 5x + 6</span></span></div>
+            <div class="example-step">Step 1: Factor numerator → x² − 4 = (x − 2)(x + 2)</div>
+            <div class="example-step">Step 2: Factor denominator → x² + 5x + 6 = (x + 2)(x + 3)</div>
+            <div class="example-step">Step 3: Cancel common factor (x + 2)</div>
+            <div class="example-step">Step 4: Final expression = <span class="frac"><span class="frac-top">x − 2</span><span class="frac-bot">x + 3</span></span>, Hole at x = −2</div>
+        </div>
+
+        <h3>How to Solve Rational Equations</h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Find least common denominator of all fractions</li>
+                <li>Multiply every term by LCD to eliminate denominators</li>
+                <li>Solve resulting polynomial equation</li>
+                <li>Eliminate answers that make original denominator zero</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: <span class="frac"><span class="frac-top">2</span><span class="frac-bot">x</span></span> = <span class="frac"><span class="frac-top">4</span><span class="frac-bot">x + 2</span></span></div>
+            <div class="example-step">Step 1: Find LCD → x(x + 2)</div>
+            <div class="example-step">Step 2: Multiply all terms by LCD → 2(x + 2) = 4x</div>
+            <div class="example-step">Step 3: Distribute → 2x + 4 = 4x</div>
+            <div class="example-step">Step 4: Isolate x → 4 = 2x → x = 2</div>
+            <div class="example-step">Step 5: Check solution → x = 2 valid</div>
+        </div>
+
+        <h3>How to Graph Rational Functions <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon" class="inline-pokemon"></h3>
+        <div class="example-box">
+            <ol class="step-list">
+                <li>Factor expression completely and cancel common factors</li>
+                <li>Find vertical asymptote where simplified denominator equals zero</li>
+                <li>Compare numerator and denominator degree for horizontal asymptote</li>
+                <li>Locate hole position from canceled original factors</li>
+                <li>Solve for x-intercept and y-intercept coordinate points</li>
+                <li>Draw asymptote dashed lines, plot points, sketch curve shape</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example:</div>
+            <div class="example-step">Problem: Graph f(x) = <span class="frac"><span class="frac-top">x² − 9</span><span class="frac-bot">x² − 4x + 3</span></span></div>
+            <div class="example-step">Step 1: Factor → <span class="frac"><span class="frac-top">(x − 3)(x + 3)</span><span class="frac-bot">(x − 3)(x − 1)</span></span></div>
+            <div class="example-step">Step 2: Cancel (x − 3) → Simplified = <span class="frac"><span class="frac-top">x + 3</span><span class="frac-bot">x − 1</span></span></div>
+            <div class="example-step">Step 3: Vertical Asymptote → x − 1 = 0 → x = 1</div>
+            <div class="example-step">Step 4: Horizontal Asymptote → Equal degrees → y = <span class="frac"><span class="frac-top">1</span><span class="frac-bot">1</span></span> = 1</div>
+            <div class="example-step">Step 5: Hole x=3 → y = <span class="frac"><span class="frac-top">3 + 3</span><span class="frac-bot">3 − 1</span></span> = 3 → Hole (3,3)</div>
+            <div class="example-step">Step 6: Intercepts → (−3, 0), (0, −3)</div>
+            <div class="example-step">Step 7: Draw asymptotes, plot points, sketch curve</div>
+        </div>
+
+        <h3>Practice Problems</h3>
+        <div class="practice-box">
+            <p><strong>Problem 1:</strong> Simplify <span class="frac"><span class="frac-top">x² − 9</span><span class="frac-bot">x² − 4x + 3</span></span></p>
+            <button class="toggle-btn" onclick="toggleSolution('sol3')">Show/Hide Solution</button>
+            <div id="sol3" class="solution">
+                <p>Step 1: Factor → <span class="frac"><span class="frac-top">(x−3)(x+3)</span><span class="frac-bot">(x−3)(x−1)</span></span></p>
+                <p>Step 2: Cancel → <span class="frac"><span class="frac-top">x+3</span><span class="frac-bot">x−1</span></span>, hole at x=3</p>
+            </div>
+            <p style="margin-top:20px"><strong>Problem 2:</strong> Solve <span class="frac"><span class="frac-top">3</span><span class="frac-bot">x</span></span> = <span class="frac"><span class="frac-top">6</span><span class="frac-bot">x + 1</span></span></p>
+            <button class="toggle-btn" onclick="toggleSolution('sol4')">Show/Hide Solution</button>
+            <div id="sol4" class="solution">
+                <p>Step 1: Cross multiply → 3(x+1) = 6x</p>
+                <p>Step 2: Simplify → 3x + 3 = 6x → x = 1 valid</p>
+            </div>
+        </div>
+        <h3>Rational Function Interactive Graph</h3>
+        <div id="rational-graph" class="desmos-container"></div>
+
+        <div class="tip-box">
+            <div class="pokemon-icon"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png" alt="Charizard"></div>
+            <div class="note-bubble">
+                <h4>Charizard's Tips</h4>
+                <ul class="step-list">
+                    <li><strong>Common Mistake:</strong> Don't mix up holes and vertical asymptotes! Holes are from canceled factors, asymptotes are from the simplified denominator.</li>
+                    <li><strong>Easy Trick:</strong> Always check for extraneous solutions that make the original denominator zero.</li>
+                    <li><strong>Pro Tip:</strong> Horizontal asymptotes only exist as x approaches infinity, the graph can cross them in the middle!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Break with Squirtle -->
+    <div class="pause-box">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle">
+        <span>Take a 5 minute break! You've worked through rational functions. Come back fresh to work on trigonometry.</span>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/8.png" alt="Wartortle">
+    </div>
+
+    <!-- Unit 3 Trigonometry -->
+    <section id="unit3">
+        <div class="section-header-row">
+            <h2 class="section-title">Chapter 3: Trigonometry & Graphs <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png" alt="Blastoise" class="section-pokemon"></h2>
+        </div>
+        <h3>Unit Circle & Angle Conversions</h3>
+        <div class="math-visual">
+            Radians = Degrees × <span class="frac"><span class="frac-top">π</span><span class="frac-bot">180</span></span><br>
+            Degrees = Radians × <span class="frac"><span class="frac-top">180</span><span class="frac-bot">π</span></span>
+        </div>
+
+        <h3>Six Trigonometric Function Definitions</h3>
+        <div class="math-visual">
+            sin(θ) = opposite/hypotenuse, cos(θ) = adjacent/hypotenuse, tan(θ) = opposite/adjacent<br>
+            csc(θ) = hypotenuse/opposite, sec(θ) = hypotenuse/adjacent, cot(θ) = adjacent/opposite
+        </div>
+
+        <h3>Trig Function Properties Table <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu" class="inline-pokemon"></h3>
+        <table class="trig-prop">
+            <tr><th>Function</th><th>Period</th><th>Amplitude</th><th>Vertical Asymptote Location</th></tr>
+            <tr><td>sin x</td><td>2π</td><td>1</td><td>None</tr>
+            <tr><td>cos x</td><td>2π</td><td>1</td><td>None</tr>
+            <tr><td>tan x</td><td>π</td><td>None</td><td>π/2 + kπ</tr>
+            <tr><td>csc x</td><td>2π</td><td>None</td><td>kπ</tr>
+            <tr><td>sec x</td><td>2π</td><td>None</td><td>π/2 + kπ</tr>
+            <tr><td>cot x</td><td>π</td><td>None</td><td>kπ</tr>
+        </table>
+
+        <!-- Detailed lesson on shifted trig graphs -->
+        <div class="shift-guide">
+            <h3>How to Graph a Shifted Trigonometric Function (Step-by-Step)</h3>
+            <p>Given an equation like <strong>y = A·trig(B(x − C)) + D</strong> (where trig can be sin, cos, tan, csc, sec, cot), follow these steps to graph it accurately.</p>
+            
+            <h4>Step 1 – Identify the four parameters:</h4>
+            <ul class="step-list">
+                <li><strong>A</strong> = vertical stretch (amplitude for sin/cos, vertical dilation for others)</li>
+                <li><strong>B</strong> = horizontal stretch/compression (affects period)</li>
+                <li><strong>C</strong> = horizontal shift (phase shift) – <span style="color:red;">CAUTION:</span> the equation must be in the form <code>B(x - C)</code> to read C directly.</li>
+                <li><strong>D</strong> = vertical shift (moves midline up/down)</li>
+            </ul>
+
+            <h4>Step 2 – Compute the key properties:</h4>
+            <ul class="step-list">
+                <li><strong>Amplitude</strong> = |A| &nbsp;&nbsp;(only for sin and cos; others have no amplitude)</li>
+                <li><strong>Period</strong> = 
+                    <ul>
+                        <li>For sin, cos, csc, sec: <span class="frac"><span class="frac-top">2π</span><span class="frac-bot">|B|</span></span></li>
+                        <li>For tan, cot: <span class="frac"><span class="frac-top">π</span><span class="frac-bot">|B|</span></span></li>
+                    </ul>
+                </li>
+                <li><strong>Phase shift</strong> = C (if equation is written as B(x − C); if you see Bx + constant, factor out B first).</li>
+                <li><strong>Vertical shift</strong> = D (moves the whole graph up or down).</li>
+                <li><strong>Midline</strong> = y = D (for sin/cos). For tan/cot, the horizontal shift applies to the asymptotes.</li>
+            </ul>
+
+            <h4>Step 3 – Graph the parent function, then apply transformations in this order:</h4>
+            <ol class="step-list">
+                <li>Start with the basic shape of the trig function (sin wave, cos wave, tan branches, etc.).</li>
+                <li>Apply horizontal stretch/compression (B) – this changes the period.</li>
+                <li>Apply horizontal shift (C) – move left or right.</li>
+                <li>Apply vertical stretch (A) – for sin/cos, this changes the amplitude; for tan/cot, it steepens the curve.</li>
+                <li>Apply vertical shift (D) – move up or down.</li>
+            </ol>
+
+            <h4>Worked Example 1: <code>y = 3 sin(2x − π) + 1</code></h4>
+            <ul class="step-list">
+                <li>Rewrite to match <code>B(x − C)</code>: factor 2 → <code>y = 3 sin(2(x − π/2)) + 1</code>. So B=2, C=π/2, A=3, D=1.</li>
+                <li>Amplitude = 3, Period = 2π/2 = π, Phase shift = π/2 <strong>right</strong>, Vertical shift = 1 <strong>up</strong>.</li>
+                <li>Graphing steps:
+                    <ol>
+                        <li>Draw the midline y = 1.</li>
+                        <li>Mark the phase shift: start a normal sine wave at x = π/2 instead of 0.</li>
+                        <li>One full cycle ends at x = π/2 + π = 3π/2.</li>
+                        <li>Stretch vertically so peaks are at y = 1+3 = 4 and valleys at y = 1−3 = −2.</li>
+                        <li>Plot key points: (π/2, 1), (π/2+π/4, 4), (π/2+π/2, 1), (π/2+3π/4, -2), (π/2+π, 1).</li>
+                    </ol>
+                </li>
+            </ul>
+
+            <h4>Worked Example 2: <code>y = -2 cos(3x + π/2) + 4</code></h4>
+            <ul class="step-list">
+                <li>Factor: <code>y = -2 cos(3(x + π/6)) + 4</code>. So A = -2 (reflects over midline), B=3, C = -π/6 (left), D=4.</li>
+                <li>Period = 2π/3, Amplitude = 2, Midline y=4.</li>
+                <li>Graph: Start cosine at x = -π/6 (instead of 0). Peaks (because A negative) become valleys; valleys become peaks.</li>
+            </ul>
+
+            <h4>Worked Example 3 (Tangent): <code>y = tan(2x + π/4)</code></h4>
+            <ul class="step-list">
+                <li>Factor: <code>y = tan(2(x + π/8))</code>. So B=2, C = -π/8 (left shift).</li>
+                <li>Period for tan = π/|B| = π/2.</li>
+                <li>Asymptotes: parent tan has asymptotes at ±π/2, ±3π/2,... Here shift left π/8, so asymptotes at x = -π/8 ± π/4, etc.</li>
+                <li>Plot one branch between asymptotes, passing through ( -π/8 , 0).</li>
+            </ul>
+
+            <h4>Quick Checklist for Graphing:</h4>
+            <ul class="step-list">
+                <li>☐ Equation in the form <code>y = A trig(B(x − C)) + D</code></li>
+                <li>☐ Amplitude (sin/cos) = |A|</li>
+                <li>☐ Period = (2π or π)/|B|</li>
+                <li>☐ Phase shift = C (right if C>0, left if C<0)</li>
+                <li>☐ Vertical shift = D</li>
+                <li>☐ For tan/cot: find asymptotes by solving B(x−C) = (π/2 + kπ) for tan, or kπ for cot.</li>
+            </ul>
+            <p style="margin-top:10px"><strong>Common trap:</strong> If you see <code>y = sin(2x + π)</code>, rewrite as <code>y = sin(2(x + π/2))</code> before reading C. The phase shift is <strong>-π/2</strong> (left), not π!</p>
+        </div>
+
+        <h3>Step-by-Step Graphing for the 6 Trigonometric Functions (Parent vs Shifted)</h3>
+
+        <div class="graph-guide"><h4>1. Graph y = sin x (blue) and shifted: y = 2 sin(2x - π/2) + 1 (red)</h4><ol class="step-list"><li>Parent: period 2π, amplitude 1</li><li>Shifted: amplitude 2, period π, shift right π/4, up 1</li></ol></div>
+        <div id="sin-graph" class="desmos-container"></div>
+
+        <div class="graph-guide"><h4>2. Graph y = cos x (blue) and shifted: y = 0.5 cos(3x + π/4) - 1 (red)</h4><ol class="step-list"><li>Parent: period 2π, amplitude 1</li><li>Shifted: amplitude 0.5, period 2π/3, shift left π/12, down 1</li></ol></div>
+        <div id="cos-graph" class="desmos-container"></div>
+
+        <div class="graph-guide"><h4>3. Graph y = tan x (blue) and shifted: y = 1.5 tan(2x - π/3) + 0.5 (red)</h4><ol class="step-list"><li>Parent: period π, vertical stretch 1.5, shift right π/6, up 0.5</li></ol></div>
+        <div id="tan-graph" class="desmos-container"></div>
+
+        <div class="graph-guide"><h4>4. Graph y = csc x (blue) and shifted: y = 2 csc(x - π/4) + 1 (red)</h4><ol class="step-list"><li>Parent: asymptotes at kπ</li><li>Shifted: vertical stretch 2, shift right π/4, up 1</li></ol></div>
+        <div id="csc-graph" class="desmos-container"></div>
+
+        <div class="graph-guide"><h4>5. Graph y = sec x (blue) and shifted: y = 1.5 sec(2x + π/6) - 1 (red)</h4><ol class="step-list"><li>Parent: asymptotes at π/2 + kπ</li><li>Shifted: vertical stretch 1.5, period π, shift left π/12, down 1</li></ol></div>
+        <div id="sec-graph" class="desmos-container"></div>
+
+        <div class="graph-guide"><h4>6. Graph y = cot x (blue) and shifted: y = 2 cot(3x - π/2) + 1 (red)</h4><ol class="step-list"><li>Parent: period π</li><li>Shifted: vertical stretch 2, period π/3, shift right π/6, up 1</li></ol></div>
+        <div id="cot-graph" class="desmos-container"></div>
+
+        <h3>Parent Trig Equations & Transformations <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png" alt="Raichu" class="inline-pokemon"></h3>
+        <div class="example-box">
+            <h4>General Formula: y = A trig(B(x − C)) + D</h4>
+            <ol class="step-list">
+                <li><strong>Amplitude |A|:</strong> Vertical stretch (only for sin/cos)</li>
+                <li><strong>Period:</strong> 2π/|B| (or π/|B| for tan/cot)</li>
+                <li><strong>Horizontal Shift C:</strong> right if C>0</li>
+                <li><strong>Vertical Shift D:</strong> up if D>0</li>
+            </ol>
+        </div>
+
+        <div class="detailed-example">
+            <div class="example-title">Example: y = 3 sin(2x − 4) + 1 → y = 3 sin(2(x − 2)) + 1</div>
+            <div>Amplitude = 3, Period = π, Shift right 2, Shift up 1</div>
+        </div>
+
+        <h3>Practice Problems</h3>
+        <div class="practice-box">
+            <p><strong>Problem 1:</strong> Find sin(45°)</p>
+            <button class="toggle-btn" onclick="toggleSolution('sol5')">Show/Hide Solution</button>
+            <div id="sol5" class="solution"><p>sin(45°) = √2/2</p></div>
+            <p><strong>Problem 2:</strong> Find amplitude and period of y=3sin(2x)</p>
+            <button class="toggle-btn" onclick="toggleSolution('sol6')">Show/Hide Solution</button>
+            <div id="sol6" class="solution"><p>Amplitude = 3, Period = π</p></div>
+        </div>
+
+        <div class="relation-box">
+            <h3>Relationships Between the Six Trigonometric Graphs</h3>
+            <ul class="step-list"><li>Reciprocal pairs: csc x = 1/sin x, sec x = 1/cos x, cot x = 1/tan x</li>
+            <li>Period matching: sin, cos, csc, sec share 2π; tan and cot share π</li>
+            <li>Asymptote alignment: tan and sec share asymptotes at π/2 + kπ; cot and csc share at kπ</li></ul>
+        </div>
+
+        <div class="tip-box">
+            <div class="pokemon-icon"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"></div>
+            <div class="note-bubble">
+                <h4>Pikachu's Tips</h4>
+                <ul class="step-list">
+                    <li><strong>Common Mistake:</strong> Reciprocal functions (csc/sec/cot) have NO amplitude!</li>
+                    <li><strong>Easy Trick:</strong> Sketch the parent function first before drawing the reciprocal graph.</li>
+                    <li><strong>Pro Tip:</strong> C > 0 means shift RIGHT (opposite of intuition).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="tip-box">
+            <div class="pokemon-icon"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee"></div>
+            <div class="note-bubble">
+                <h4>Eevee's Extra Tips</h4>
+                <ul class="step-list">
+                    <li><strong>Unit Circle:</strong> Memorize sine and cosine for 0°,30°,45°,60°,90°.</li>
+                    <li><strong>Reciprocals:</strong> csc = 1/sin, sec = 1/cos, cot = 1/tan.</li>
+                    <li><strong>Graph Shifts:</strong> Always rewrite as y = A sin(B(x-C)) + D to identify shifts easily.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips">
+        <div class="section-header-row">
+            <h2 class="section-title">Study Tips & Common Errors</h2>
+        </div>
+        <h3>Key Formulas</h3>
+        <div class="example-box">
+            <p>Difference of Squares: a² − b² = (a − b)(a + b)</p>
+            <p>Trig Identity: sin²θ + cos²θ = 1</p>
+            <p>Trig Period: 2π/|B|</p>
+        </div>
+        <h3>Common Mistakes to Avoid</h3>
+        <ul class="step-list">
+            <li>Check extraneous answers for rational equations</li>
+            <li>Distinguish crossing and touching polynomial roots</li>
+            <li>Do not cross vertical asymptotes when sketching graphs</li>
+        </ul>
+    </section>
+</div>
+
+<script>
+    function toggleSolution(id) {
+        const sol = document.getElementById(id);
+        sol.style.display = sol.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function initDesmosWithTransform(id, parentExpr, transformedExpr) {
+        const elt = document.getElementById(id);
+        const calc = Desmos.GraphingCalculator(elt, {
+            expressions: false,
+            settingsMenu: false,
+            zoomButtons: true,
+            xAxisStep: Math.PI,
+            xAxisLabel: "x (π units)"
+        });
+        if (id.includes('sin') || id.includes('cos') || id.includes('tan') || id.includes('csc') || id.includes('sec') || id.includes('cot')) {
+            calc.setMathBounds({
+                left: -2 * Math.PI,
+                right: 2 * Math.PI,
+                bottom: -3,
+                top: 3
+            });
+        }
+        calc.setExpression({ id: 'parent', latex: parentExpr, color: Desmos.Colors.BLUE });
+        calc.setExpression({ id: 'transformed', latex: transformedExpr, color: Desmos.Colors.RED });
+        return calc;
+    }
+
+    const polyGraph = Desmos.GraphingCalculator(document.getElementById("poly-graph"), { expressions: false, settingsMenu: false, zoomButtons: true });
+    polyGraph.setExpression({ id: 'p1', latex: 'y=(x-1)(x+2)^2' });
+
+    const ratGraph = Desmos.GraphingCalculator(document.getElementById("rational-graph"), { expressions: false, settingsMenu: false, zoomButtons: true });
+    ratGraph.setExpression({ id: 'r1', latex: 'y=(x^2-9)/(x^2-4x+3)' });
+
+    initDesmosWithTransform('sin-graph', 'y=\\sin(x)', 'y=2\\sin(2x - \\pi/2) + 1');
+    initDesmosWithTransform('cos-graph', 'y=\\cos(x)', 'y=0.5\\cos(3x + \\pi/4) - 1');
+    initDesmosWithTransform('tan-graph', 'y=\\tan(x)', 'y=1.5\\tan(2x - \\pi/3) + 0.5');
+    initDesmosWithTransform('csc-graph', 'y=\\csc(x)', 'y=2\\csc(x - \\pi/4) + 1');
+    initDesmosWithTransform('sec-graph', 'y=\\sec(x)', 'y=1.5\\sec(2x + \\pi/6) - 1');
+    initDesmosWithTransform('cot-graph', 'y=\\cot(x)', 'y=2\\cot(3x - \\pi/2) + 1');
+</script>
+</body>
+</html>
